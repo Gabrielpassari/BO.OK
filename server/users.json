@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1761016098289",
+    "name": "teste",
+    "email": "teste@email.com",
+    "password": "$2b$10$muvXu4S9RxUyWsg9fgXDE.jy/7YST9.z97K0iFBDS9/ePi5Zzrnrq"
+  },
+  {
+    "id": "1761023244864",
+    "name": "reste",
+    "email": "reste@email.com",
+    "password": "$2b$10$6LNIx417zSHq35sUcUrGUuAMJvm3H3A0zRnWU1r.cEc0zSydym/FW"
+  }
+]
