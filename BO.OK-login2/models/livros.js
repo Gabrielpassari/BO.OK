@@ -1,6 +1,6 @@
-const Sequelize = require('sequelize');
+const { Sequelize, DataTypes } = require('sequelize');
 
-const db = require('../db/conection');
+const db = require('../db/connection');
 
 const Livro = db.define('livro', {
     titulo : {
@@ -48,4 +48,4 @@ const Livro = db.define('livro', {
 
 });
 
-modules.exports = Livro;
+module.exports = Livro;

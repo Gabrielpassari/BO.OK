@@ -5,4 +5,4 @@ const sequelize = new Sequelize({
     storage: './db/app.db'
 });
 
-mudule.exports = sequelize;
+module.exports = sequelize;

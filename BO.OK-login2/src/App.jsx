@@ -1,21 +1,11 @@
-import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Home from './pages/Home';
 import Login from './pages/Login/index.jsx'; 
 import Cadastro from './pages/Cadastro/index.jsx';
+import AddBookPage from './pages/AddBook/AddBookPage.jsx';
 import { getToken } from './utils/auth';
 import { useTheme } from './context/ThemeContext'; // Importa o hook useTheme
-const db = require('./db/connection');
 
-db
-    .authenticate()
-
-    .then(() => {
-        console.log("Conectou ao banco com sucesso!");
-    })
-    .catch(err => {
-        console.log("Ocorreu um erro ao conectar.", err);
-    });
 
 // Componente de Layout para aplicar o tema de fundo global
 // Este componente envolve as rotas e aplica a classe de fundo
@@ -51,6 +41,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
 
         <Route path="/login" element={<Login />} />
+        <Route path="/livros/add" element={<AddBookPage />} />
         <Route path="/cadastro" element={<Cadastro />} />
         
         <Route path="*" element={<Navigate to="/" replace />} />
