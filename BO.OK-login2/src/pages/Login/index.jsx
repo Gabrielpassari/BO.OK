@@ -1,7 +1,14 @@
+// src/pages/Login/index.jsx (Versão Corrigida)
+
 import React, { useState } from 'react';
-import { login } from '../../utils/auth';
 import { Link, useNavigate } from 'react-router-dom';
+
+// ✅ 1. Importe o useAuth para uma autenticação centralizada
+import { useAuth } from '../../context/AuthContext'; 
 import { useTheme } from '../../context/ThemeContext';
+
+// ❌ REMOVIDO: A chamada de função fora do componente
+// ❌ REMOVIDO: A importação duplicada do AuthService
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -10,14 +17,18 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const nav = useNavigate();
   const { darkMode } = useTheme();
+  
+  // ✅ 2. Pega a função 'login' do contexto
+  const { login } = useAuth(); 
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setErr('');
     setLoading(true);
     try {
-      await login({ email, password });
-      nav('/');
+      // ✅ 3. Usa a função 'login' do contexto
+      await login({ email, password }); 
+      nav('/'); // Navega para a home em caso de sucesso
     } catch (error) {
       setErr(error.message || 'Erro no login');
     } finally {
@@ -26,29 +37,45 @@ export default function Login() {
   };
 
   return (
-    <div className={`min-h-screen flex items-center justify-center p-4 bg-gray-900`}>
+    // Seu JSX e estilo estão ótimos, vamos mantê-los!
+    <div className={`min-h-screen flex items-center justify-center p-4 ${darkMode ? 'bg-gray-900' : 'bg-gray-100'}`}>
       <div className={`w-full max-w-md p-8 border-2 rounded-xl shadow ${darkMode ? 'bg-gray-700 border-emerald-700' : 'bg-slate-50 border-emerald-500'} `}>
-        <h2 className={`text-2xl font-semibold mb-6 ${darkMode ? 'text-emerald-600' : ''} `}>Entrar</h2>
-        {err && <div className="mb-4 text-red-600">{err}</div>}
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <h2 className={`text-2xl font-bold mb-6 text-center ${darkMode ? 'text-emerald-300' : 'text-gray-800'} `}>Entrar</h2>
+        
+        {err && <div className="mb-4 text-center text-red-500 bg-red-100 p-2 rounded-md">{err}</div>}
+        
+        <form onSubmit={handleSubmit} className="space-y-6">
           <div>
-            <label className="block text-sm font-medium mb-1">Email</label>
-            <input type="email" required value={email} onChange={e => setEmail(e.target.value)}
-              className="w-full px-3 py-2 border rounded focus:outline-none focus:ring" />
+            <label className={`block text-sm font-medium mb-1 ${darkMode ? 'text-gray-300' : 'text-gray-700'}`}>Email</label>
+            <input 
+              type="email" 
+              required 
+              value={email} 
+              onChange={e => setEmail(e.target.value)}
+              className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500 ${darkMode ? 'bg-gray-800 border-gray-600 text-white' : 'border-gray-300'}`} 
+            />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1">Senha</label>
-            <input type="password" required value={password} onChange={e => setPassword(e.target.value)}
-              className="w-full px-3 py-2 border rounded focus:outline-none focus:ring" />
+            <label className={`block text-sm font-medium mb-1 ${darkMode ? 'text-gray-300' : 'text-gray-700'}`}>Senha</label>
+            <input 
+              type="password" 
+              required 
+              value={password} 
+              onChange={e => setPassword(e.target.value)}
+              className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500 ${darkMode ? 'bg-gray-800 border-gray-600 text-white' : 'border-gray-300'}`} 
+            />
           </div>
-          <button type="submit" disabled={loading}
-            className="w-full py-2 bg-emerald-500 text-white rounded disabled:opacity-60">
+          <button 
+            type="submit" 
+            disabled={loading}
+            className="w-full py-2 bg-emerald-600 text-white font-semibold rounded-md hover:bg-emerald-700 disabled:bg-emerald-400 disabled:cursor-not-allowed"
+          >
             {loading ? 'Entrando...' : 'Entrar'}
           </button>
         </form>
 
-        <p className="mt-4 text-sm">
-          Não tem cadastro? <Link to="/signup" className="text-blue-600">Cadastre-se aqui</Link>
+        <p className={`mt-6 text-sm text-center ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+          Não tem uma conta? <Link to="/cadastro" className="font-medium text-emerald-500 hover:underline">Cadastre-se</Link>
         </p>
       </div>
     </div>

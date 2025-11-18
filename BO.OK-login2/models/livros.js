@@ -43,8 +43,12 @@ const Livro = db.define('livro', {
 
     novo_livro: {
         type: DataTypes.INTEGER,
-    }
+    },
 
+    criadoPor: { 
+    type: DataTypes.STRING,
+    allowNull: false
+    }
 
 });
 
