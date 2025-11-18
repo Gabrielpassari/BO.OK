@@ -4,7 +4,10 @@ const router = express.Router();
 
 const Livros = require('../models/Livros');
 
-router.post('/add', (req, res) => {
+
+const authMiddleware = require('../middleware/auth');
+
+router.post('/add', authMiddleware, async (req, res) => {
 
     console.log("=============================================");
     console.log("SUCESSO! A REQUISIÇÃO CHEGOU NA ROTA /add");
@@ -35,4 +38,23 @@ router.post('/add', (req, res) => {
     .catch((err) => console.log(err));
 });
 
+router.get('/meus-livros', authMiddleware, async (req, res) => {
+    try {
+      // O middleware de autenticação deve ter colocado o ID do usuário em req.user.id
+      const userId = req.user.id;
+  
+      const livros = await Livros.findAll({ 
+        where: { userId: userId },
+        order: [['createdAt', 'DESC']] // Ordena pelos mais recentes
+      });
+  
+      res.status(200).json(livros);
+  
+    } catch (error) {
+      console.error("Erro ao buscar livros do usuário:", error);
+      res.status(500).json({ message: "Erro interno ao buscar livros." });
+    }
+  });
+  
+  
 module.exports = router;
