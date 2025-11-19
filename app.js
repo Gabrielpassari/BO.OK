@@ -39,4 +39,6 @@ app.listen(PORT, () => {
     console.log(`Servidor backend rodando em http://localhost:${PORT}` );
 });
 
+console.log("Arquivo de rotas 'auth.js' carregado:", authRoutes);
+
 module.exports = app;

@@ -9,14 +9,15 @@ const dbPath = path.join(__dirname, '..', 'users.json');
 // Funções para ler e escrever no arquivo JSON
 const readDB = () => {
   try {
+    // Tenta ler o arquivo
     const data = fs.readFileSync(dbPath, 'utf-8');
     return JSON.parse(data);
   } catch (error) {
-    return { users: [], nextId: 1 }; // Estrutura padrão se o arquivo não existir
+    // Se a leitura falhar (ex: arquivo não existe), 
+    // retorna uma estrutura de banco de dados vazia em vez de quebrar.
+    console.log("Aviso: Não foi possível ler 'users.json'. Retornando DB vazio. Erro:", error.code);
+    return { users: [], nextId: 1 };
   }
-};
-const writeDB = (data) => {
-  fs.writeFileSync(dbPath, JSON.stringify(data, null, 2));
 };
 
 // ROTA DE CADASTRO: POST /api/register
@@ -34,7 +35,12 @@ router.post('/register', (req, res) => {
     db.nextId++;
     writeDB(db);
     const token = `fake-token-for-user-${newUser.id}`;
-    res.status(201).json({ message: "Usuário criado!", token, user: { id: newUser.id, name, email } });
+    res.status(200).json({ 
+    message: "Login bem-sucedido!", 
+    token: token, 
+    user: { id: user.id, name: user.name, email: user.email } 
+});
+
 });
 
 // ROTA DE LOGIN: POST /api/login
@@ -49,7 +55,7 @@ router.post('/login', (req, res) => {
         return res.status(401).json({ message: "Email ou senha inválidos." });
     }
     const token = `fake-token-for-user-${user.id}`;
-    res.status(200).json({ message: "Login bem-sucedido!", token, user: { id: user.id, name, email } });
+    res.status(200).json({ message: "Login bem-sucedido!", token, user: { id: user.id, name: user.name, email: user.email } });
 });
 
 // ROTA DE PERFIL: GET /api/profile

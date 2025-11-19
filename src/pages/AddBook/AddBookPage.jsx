@@ -47,7 +47,7 @@ function AddBookPage() {
       
       // Se a resposta do backend for um redirect, o fetch não segue automaticamente.
       // Então, redirecionamos manualmente no frontend.
-      navigate('/livros'); // Redireciona para a lista de livros
+      navigate('/perfil'); // Redireciona para a lista de livros
 
     } catch (err) {
       setError(err.message);

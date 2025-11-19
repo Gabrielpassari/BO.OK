@@ -9,6 +9,7 @@ import Home from './pages/Home';
 import Login from './pages/Login/index.jsx'; 
 import Cadastro from './pages/Cadastro/index.jsx';
 import AddBookPage from './pages/AddBook/AddBookPage.jsx';
+import Perfil from './pages/Perfil/index.jsx';
 
 // --- Componente de Layout (O seu, está perfeito) ---
 function Layout({ children }) {
@@ -78,6 +79,14 @@ export default function App() {
         
         {/* Rota de Fallback */}
         <Route path="*" element={<Navigate to="/" replace />} />
+        <Route
+        path="/perfil"
+        element={
+          <ProtectedRoute>
+            <Perfil />
+          </ProtectedRoute>
+        }/>
+
       </Routes>
     </Layout>
   );
