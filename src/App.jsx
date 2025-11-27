@@ -6,16 +6,17 @@ import { useAuth } from './context/AuthContext';
 
 // Importe suas páginas
 import Home from './pages/Home';
-import Login from './pages/Login/index.jsx'; 
+import Login from './pages/Login/index.jsx';
 import Cadastro from './pages/Cadastro/index.jsx';
 import AddBookPage from './pages/AddBook/AddBookPage.jsx';
 import Perfil from './pages/Perfil/index.jsx';
+import TestComments from './pages/testcoment';
 
 // --- Componente de Layout (O seu, está perfeito) ---
 function Layout({ children }) {
   const { darkMode } = useTheme();
   return (
-    <div className={`min-h-screen ${darkMode ? 'bg-gray-700' : 'bg-white'}`}> 
+    <div className={`min-h-screen ${darkMode ? 'bg-gray-700' : 'bg-white'}`}>
       {children}
     </div>
   );
@@ -49,46 +50,50 @@ export default function App() {
 
         {/* --- ROTAS PÚBLICAS ESPECÍFICAS --- */}
         {/* Acessíveis apenas por usuários NÃO logados */}
-        <Route 
-          path="/login" 
+        <Route
+          path="/login"
           element={
             <PublicRoute>
               <Login />
             </PublicRoute>
-          } 
+          }
         />
-        <Route 
-          path="/cadastro" 
+        <Route
+          path="/cadastro"
           element={
             <PublicRoute>
               <Cadastro />
             </PublicRoute>
-          } 
+          }
         />
 
         {/* --- ROTAS PROTEGIDAS --- */}
         {/* Acessíveis apenas por usuários LOGADOS */}
-        <Route 
-          path="/livros/add" 
+        <Route
+          path="/livros/add"
           element={
             <ProtectedRoute>
               <AddBookPage />
             </ProtectedRoute>
-          } 
+          }
         />
-        
+
+        <Route
+          path="/perfil"
+          element={
+            <ProtectedRoute>
+              <Perfil />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* --- ROTA DE COMENTÁRIOS (PÚBLICA) --- */}
+        <Route path="/comentarios" element={<TestComments />} />
+
         {/* Rota de Fallback */}
         <Route path="*" element={<Navigate to="/" replace />} />
-        <Route
-        path="/perfil"
-        element={
-          <ProtectedRoute>
-            <Perfil />
-          </ProtectedRoute>
-        }/>
 
       </Routes>
     </Layout>
   );
 }
-
